@@ -19,5 +19,75 @@ Nacos 控制台配置内容-----application.yml
 去除创建项目中存在的一些不需要模板HELP.md、mvnw, mvnw.cmd、.mvn、application.properties、
 templates
 
-6.创建模块目录
-model、service
+6.上传项目到github，通过ssh密钥连接方式
+
+7.修改项目结构目录
+修改根目录的pom文件
+新建 model 文件夹,新建 services 文件夹,其下新建 service-procurement 文件夹
+原来的 src 目录移动到 services/service-procurement/
+
+8.测试编码完成之后的model模块
+..临时创建测试启动类D:\Springboot_Vue3\钟哲皓_0233735_采购计划功能1\后端\ebid-procurement-system\model\src\test\java\cn\com\ebidding\model\ModelApplicationTests.java
+..把nacos中发布的ebid-procurement-system.yaml直接放到model层的resource中并且重命名为application.yaml
+..引入依赖
+..重新启动model模块的服务
+..启动成功
+..打开http://localhost:8080/doc.html
+..显示非空之所以被视为“测试成功”，是因为这不仅仅是一个网页加载成功，它背后证明了你的 Spring Boot 项目完成了以下 5 个关键步骤的自动化闭环：
+      1. ✅ 证明 Spring MVC 容器启动正常
+
+          现象：页面能访问。
+          含义：Tomcat 服务器已启动，Spring 上下文加载完毕，没有发生致命的 Bean 创建错误（如数据库连不上、配置解析失败等）。如果核心组件报错，页面根本打不开（通常是 404 或 500 错误）。
+
+      2. ✅ 证明 Knife4j/SpringDoc 依赖正确且兼容
+
+          现象：UI 界面渲染正常，没有乱码或 JS 报错。
+          含义：
+              你引入的 knife4j-openapi3-jakarta-spring-boot-starter 版本与当前的 Spring Boot 3.x 版本是兼容的。
+              jakarta.* 包路径映射正确（如果是 Spring Boot 2 用了旧包会直接崩溃）。
+              静态资源（CSS/JS）被 Spring MVC 正确拦截并返回。
+
+      3. ✅ 证明“组件扫描”机制工作正常（最关键）
+
+          现象：你能看到具体的接口列表（如 /test/users）和实体类详情。
+          含义：
+              Spring 成功扫描到了你的 @RestController 类。
+              Spring 成功扫描到了你的 @Configuration 配置类（如果有自定义 OpenAPI Bean）。
+              包路径配置正确：证明你的 Controller 确实位于启动类的子包下，或者 scanBasePackages 配置生效了。如果扫描失败，页面虽然能打开，但内容会是空的（就像你之前遇到的情况）。
+
+      4. ✅ 证明 OpenAPI 规范自动生成成功
+
+          现象：界面上显示了参数类型（String, Long）、请求方式（GET, POST）、返回值结构。
+          含义：
+              SpringDoc 在应用启动时，通过反射机制分析了你的 Controller 代码。
+              它成功提取了方法签名、注解（@Operation, @Parameter）以及引用的 Model 类（Entity/VO/DTO）。
+              它成功将这些 Java 元数据转换成了标准的 OpenAPI JSON 文档（通常位于 /v3/api-docs），并喂给了前端页面渲染。
+              这证明你的 Model 类（实体类）结构是合法的，没有循环依赖或导致反射失败的错误。
+
+      5. ✅ 证明前后端交互链路打通
+
+          现象：你可以点击“尝试执行”按钮发送请求，并收到后端返回的数据。
+          含义：
+              HTTP 请求能从浏览器到达 Controller。
+              Controller 能调用 Service/Mapper。
+              数据能序列化为 JSON 返回给前端。
+              这意味着整个 Request -> Controller -> Service -> DB -> Response 的链路是通的。
+
+      🧐 类比理解
+      这就好比你买了一辆新车（Spring Boot 项目）：
+
+          能点火启动 = 项目不报错，能运行。
+          能打开车门坐进去 = 能访问 doc.html 网址。
+          仪表盘显示速度、油量、发动机转速，且踩油门车会动 = 看到完整的图表和接口。
+
+      如果仪表盘是黑的（页面空），说明传感器（扫描器）没检测到引擎（Controller）；如果车不动，说明传动系统（业务逻辑）有问题。
+      只有当仪表盘所有数据都显示正常，且车能跑起来，我们才能说：“这辆车的组装和调试完全成功！”
+      🎉 接下来做什么？
+      既然“测试成功”了，你现在可以：
+
+          删除测试代码：把刚才为了测试写的 TestController.java 删掉（或者注释掉）。
+          开始正式开发：按照同样的模式，编写真实的 ProcurementPlanController、BidController 等。
+          实时文档：以后每写一个新的接口，刷新一下 doc.html，文档就会自动更新，再也不用手写 Word 或 Markdown 接口文档了！
+
+      恭喜你，环境搭建的最难关已经通过了！ 🚀
+ 今天到这里2026.3.8

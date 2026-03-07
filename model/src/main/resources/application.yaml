@@ -1,0 +1,77 @@
+# ===================================================================
+# 应用名称：ebid-procurement-system (电子招投标采购系统)
+# 模块职责：核心配置中心
+# 描述：
+#   1. 定义服务器端口、数据库连接 (MySQL + Druid)。
+#   2. 配置 MyBatis-Plus (逻辑删除、主键策略、XML 映射)。
+#   3. 配置 Jackson (时间序列化、空值处理)。
+#   4. 开启 Knife4j 接口文档。
+#   ⚠️ 注意：此文件通常位于 resources 目录下，被各个微服务模块引用或作为单体应用的唯一配置。
+# ===================================================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ebid-procurement-system # 💡 应用名称，用于日志追踪和注册中心识别
+  datasource:
+    # 数据库连接配置
+    url: jdbc:mysql://localhost:3306/ebid?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf-8&allowPublicKeyRetrieval=true
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource # ⚠️ 确保 pom.xml 引入了 druid-spring-boot-3-starter 依赖
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization-inclusion: non_null # 💡 全局忽略 null 值，响应中不返回 null 字段
+    default-property-inclusion: non_null # 💡 确保 LocalDate/LocalDateTime 序列化为字符串，防止前端收到数组 [2023, 10, 1]
+
+# MyBatis Plus 配置
+mybatis-plus:
+  mapper-locations: classpath:/mapper/**/*.xml # XML 映射文件路径
+
+  # ✅ 类型别名包：指向实体类所在包
+  # ⚠️ 重要：建议只扫描 entity 包 (如 cn.com.ebidding.model.entity)
+  # 如果扫描到 dto 或 vo 包，启动时会报错，因为它们不是合法的 Entity
+  type-aliases-package: cn.com.ebidding.model
+
+  configuration:
+    map-underscore-to-camel-case: true # ✅ 开启驼峰命名转换 (db: user_name -> java: userName)
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 💡 控制台打印 SQL 日志，开发环境 useful
+
+    # 💡 枚举处理器配置 (可选，若使用 EnumOrdinalTypeHandler 需取消注释)
+    # default-enum-type-handler: org.apache.ibatis.type.EnumOrdinalTypeHandler
+
+  # ✅ 全局配置 (Global Config)
+  # ⚠️ 注意缩进：必须与 configuration 平级，不能缩进在 configuration 内部！
+  global-config:
+    db-config:
+      # --- 逻辑删除配置 ---
+      logic-delete-field: isDeleted  # 全局逻辑删除字段名 (对应 Java 属性)
+      logic-delete-value: 1          # 逻辑已删除值 (数据库中存 1)
+      logic-not-delete-value: 0      # 逻辑未删除值 (数据库中存 0)
+
+      # --- 主键策略配置 ---
+      id-type: ASSIGN_ID             # 分布式唯一 ID (雪花算法)，对应实体类中的 IdType.ASSIGN_ID
+
+      # --- 其他配置 ---
+      # table-prefix: t_            # 如果表名有统一前缀 (如 t_user)，可在此配置
+
+# Knife4j 配置 (Swagger 增强版接口文档)
+knife4j:
+  enable: true # ✅ 开启文档
+  setting:
+    language: zh_cn # 界面语言：中文
+    swagger-model-name: 实体类列表 # 文档中模型展示的名称
+    # 💡 生产环境部署时，务必将 enable 改为 false 以隐藏接口文档
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html

@@ -1,54 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.3</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <groupId>cn.com.ebidding</groupId>
+        <artifactId>ebid-procurement-system</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
     </parent>
-    <groupId>cn.com.ebidding</groupId>
+
     <artifactId>model</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
     <name>model</name>
-    <description>model</description>
-    <url/>
-    <licenses>
-        <license/>
-    </licenses>
-    <developers>
-        <developer/>
-    </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
-    <properties>
-        <java.version>17</java.version>
-    </properties>
+    <description>公共模型模块</description>
+
     <dependencies>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ✅ 新增：Spring Boot 启动器测试依赖 (包含 JUnit 5 和 Spring Test) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+            <!-- 如果 model 模块不需要被其他模块测试引用，可以保留 scope=test -->
+            <!-- 但如果你的 Service 模块想复用这里的测试配置，有时需要去掉 scope 或调整 -->
+        </dependency>
+
+        <!-- ✅ 新增：如果上面的 starter-test 没自动引入 JUnit API，显式添加这个 (通常 starter-test 已包含) -->
+        <!-- 为了保险起见，如果是 Spring Boot 3，确保版本匹配，通常不需要手动指定 version，由父 POM 管理 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- ⚠️ 重要提示：如果 model 模块要用到 Spring 的注解 (如 @Autowired)，它还需要 spring-context 依赖 -->
+        <!-- 但通常 model 层只是 POJO，不应该依赖 Spring。如果你的测试类用了 @SpringBootTest，说明你在测试整个上下文 -->
+        <!-- 这种情况下，建议把测试代码移到 service 模块去测，或者给 model 加上 spring-boot-starter -->
+        <!-- ✅ 临时添加：让 model 模块具备 Spring Boot 启动能力 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
         </dependency>
 
+        <!-- ✅ 临时添加：Web 模块 (可选，如果你需要测 Controller 或 Knife4j) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- ✅ 临时添加：数据库驱动和连接池 (必须，否则连不上库) -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid-spring-boot-3-starter</artifactId> <!-- 注意版本匹配 -->
+            <version>1.2.20</version>
+        </dependency>
+
+        <!-- ✅ 临时添加：MyBatis Plus (必须，否则 Mapper 不工作) -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+        <!-- ✅ 临时添加：测试依赖 (为了运行刚才的测试类) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <dependency>
+            <groupId>com.github.xiaoymin</groupId>
+            <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+            <version>4.4.0</version> <!-- 推荐使用 4.4.0 或更高 -->
+        </dependency>
     </dependencies>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-        </plugins>
-    </build>
-
 </project>
