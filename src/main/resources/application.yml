@@ -1,0 +1,6 @@
+# src/main/resources/application.yml
+# 大部分配置已迁移至 Nacos，此处仅用于本地调试覆盖或日志配置
+
+logging:
+  level:
+    cn.com.ebidding.procurement: debug

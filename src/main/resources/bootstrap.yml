@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: ebid-procurement-system # 对应 Nacos 中的 Data ID 前缀
+  cloud:
+    nacos:
+      # Nacos 服务器地址
+      server-addr: 127.0.0.1:8848
+      config:
+        # 配置文件格式
+        file-extension: yaml
+        # 命名空间 ID (留空默认为 public，如有自定义命名空间请填 ID)
+        namespace: ""
+        # 分组 (默认 DEFAULT_GROUP)
+        group: DEFAULT_GROUP
+        # 是否支持自动刷新配置
+        refresh-enabled: true
+        # 共享配置 (可选，如公共数据库配置可放这里)
+        # shared-configs:
+        #   - data-id: common-datasource.yaml
+        #     group: DEFAULT_GROUP
+        #     refresh-enabled: true

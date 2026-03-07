@@ -1,0 +1,23 @@
+1.创建项目ebid-procurement-system
+选择java17、maven创建
+
+2.导入依赖
+Spring Cloud、Spring Cloud Alibaba、Spring Cloud Alibaba、easyexcel、
+hutool、knife4j、minio、jjwt、druid
+  依赖管理
+Spring Cloud 、Spring Cloud Alibaba 、Nacos Config (核心)、
+spring-cloud-starter-bootstrap、 数据库相关、业务功能、工具与文档
+
+3.初步配置nacos
+创建 bootstrap.yml
+Nacos 控制台配置内容-----application.yml
+
+4.验证nacos启动
+运行 Nacos Server，启动成功
+
+5.优化项目结构
+去除创建项目中存在的一些不需要模板HELP.md、mvnw, mvnw.cmd、.mvn、application.properties、
+templates
+
+6.创建模块目录
+model、service
